@@ -1,0 +1,23 @@
+---
+import { profile } from '../../data/profile';
+import Section from '../Section.astro';
+---
+
+<Section id="about" label="About" title="自己紹介">
+	<div class="bio reveal">
+		{profile.bio.map((p) => <p>{p}</p>)}
+	</div>
+</Section>
+
+<style>
+	.bio {
+		display: grid;
+		gap: 1.2em;
+		max-width: 44em;
+		font-size: 1.05rem;
+	}
+
+	.bio p {
+		white-space: pre-line;
+	}
+</style>

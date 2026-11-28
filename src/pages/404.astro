@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="ページが見つかりません">
+	<section class="container notfound">
+		<p class="code gradient-text">404</p>
+		<h1>ページが見つかりません</h1>
+		<p>お探しのページは移動または削除された可能性があります。</p>
+		<a href="/">トップページへ戻る</a>
+	</section>
+</BaseLayout>
+
+<style>
+	.notfound {
+		display: grid;
+		justify-items: center;
+		gap: 12px;
+		padding-block: 120px 40px;
+		text-align: center;
+	}
+
+	.code {
+		font-family: var(--font-heading);
+		font-size: clamp(4rem, 3rem + 6vw, 7rem);
+		font-weight: 700;
+		line-height: 1;
+	}
+
+	h1 {
+		font-size: 1.5rem;
+	}
+
+	a {
+		margin-top: 16px;
+		padding: 10px 22px;
+		border-radius: 999px;
+		background: var(--gradient);
+		color: #fff;
+		font-weight: 500;
+		text-decoration: none;
+	}
+</style>

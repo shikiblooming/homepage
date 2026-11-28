@@ -1,0 +1,89 @@
+---
+import {
+	siBluesky,
+	siDiscord,
+	siFacebook,
+	siGithub,
+	siInstagram,
+	siMastodon,
+	siMisskey,
+	siNote,
+	siQiita,
+	siSpeakerdeck,
+	siSteam,
+	siThreads,
+	siTiktok,
+	siTwitch,
+	siX,
+	siYoutube,
+	siZenn,
+} from 'simple-icons';
+import type { SocialService } from '../data/types';
+
+interface Props {
+	service: SocialService;
+	size?: number;
+}
+
+const { service, size = 20 } = Astro.props;
+
+const brandIcons: Partial<Record<SocialService, { path: string }>> = {
+	x: siX,
+	github: siGithub,
+	instagram: siInstagram,
+	threads: siThreads,
+	bluesky: siBluesky,
+	mastodon: siMastodon,
+	misskey: siMisskey,
+	facebook: siFacebook,
+	youtube: siYoutube,
+	tiktok: siTiktok,
+	twitch: siTwitch,
+	discord: siDiscord,
+	steam: siSteam,
+	zenn: siZenn,
+	qiita: siQiita,
+	note: siNote,
+	speakerdeck: siSpeakerdeck,
+};
+
+const brand = brandIcons[service];
+---
+
+{
+	brand ? (
+		<svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+			<path d={brand.path} />
+		</svg>
+	) : service === 'email' ? (
+		<svg
+			width={size}
+			height={size}
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="2"
+			stroke-linecap="round"
+			stroke-linejoin="round"
+			aria-hidden="true"
+		>
+			<rect x="3" y="5" width="18" height="14" rx="2" />
+			<path d="m3 7 9 6 9-6" />
+		</svg>
+	) : (
+		<svg
+			width={size}
+			height={size}
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="2"
+			stroke-linecap="round"
+			stroke-linejoin="round"
+			aria-hidden="true"
+		>
+			<circle cx="12" cy="12" r="9" />
+			<path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+		</svg>
+	)
+}

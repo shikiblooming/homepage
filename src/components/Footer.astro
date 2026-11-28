@@ -1,0 +1,57 @@
+---
+import { site } from '../site.config';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+	<div class="container inner">
+		<div class="meta">
+			<small class="copyright">&copy; {year} {site.copyright}</small>
+			<p class="ai-notice">{site.aiNotice}</p>
+		</div>
+		<a href="#top" class="to-top">ページの先頭へ ↑</a>
+	</div>
+</footer>
+
+<style>
+	.footer {
+		margin-top: 96px;
+		border-top: 1px solid var(--border);
+		color: var(--muted);
+		font-size: 0.85rem;
+	}
+
+	.inner {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 16px;
+		padding-block: 28px;
+	}
+
+	.meta {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+	}
+
+	.copyright {
+		font-size: inherit;
+		font-family: var(--font-heading);
+	}
+
+	.ai-notice {
+		font-size: 0.78rem;
+		line-height: 1.6;
+	}
+
+	.to-top {
+		flex-shrink: 0;
+		text-decoration: none;
+	}
+
+	.to-top:hover {
+		color: var(--text);
+	}
+</style>

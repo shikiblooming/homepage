@@ -1,0 +1,109 @@
+---
+import { profile } from '../../data/profile';
+import Section from '../Section.astro';
+import SocialIcon from '../SocialIcon.astro';
+---
+
+{
+	profile.socials.length > 0 && (
+		<Section id="links" label="Links" title="SNS・リンク">
+			<ul class="grid">
+				{profile.socials.map((s) => (
+					<li class="reveal">
+						<a
+							class="card link"
+							href={s.url}
+							target={s.url.startsWith('mailto:') ? undefined : '_blank'}
+							rel="noopener noreferrer"
+						>
+							<span class="icon">
+								<SocialIcon service={s.service} size={22} />
+							</span>
+							<span class="body">
+								<span class="label">{s.label}</span>
+								{s.handle && <span class="handle">{s.handle}</span>}
+							</span>
+							<span class="arrow" aria-hidden="true">
+								↗
+							</span>
+						</a>
+					</li>
+				))}
+			</ul>
+		</Section>
+	)
+}
+
+<style>
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+		gap: 16px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.link {
+		display: flex;
+		align-items: center;
+		gap: 16px;
+		height: 100%;
+		padding: 20px 22px;
+		text-decoration: none;
+		transition:
+			transform 0.25s,
+			box-shadow 0.25s,
+			border-color 0.25s;
+	}
+
+	.link:hover {
+		transform: translateY(-3px);
+		box-shadow: var(--shadow-hover);
+		border-color: color-mix(in oklab, var(--accent) 35%, transparent);
+	}
+
+	.icon {
+		display: grid;
+		place-items: center;
+		flex-shrink: 0;
+		width: 48px;
+		height: 48px;
+		border-radius: var(--radius-sm);
+		background: var(--surface-2);
+	}
+
+	.body {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		flex: 1;
+		line-height: 1.6;
+	}
+
+	.label {
+		font-family: var(--font-heading);
+		font-weight: 600;
+	}
+
+	.handle {
+		color: var(--muted);
+		font-size: 0.85rem;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.arrow {
+		color: var(--muted);
+		font-size: 1.1rem;
+		transition:
+			transform 0.25s,
+			color 0.25s;
+	}
+
+	.link:hover .arrow {
+		color: var(--accent);
+		transform: translate(2px, -2px);
+	}
+</style>
