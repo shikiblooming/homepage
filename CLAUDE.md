@@ -1,4 +1,15 @@
-## Development
+# エージェント指示
+
+## このプロジェクトのルール
+
+- パッケージマネージャは pnpm を使う
+    - npm / yarn は使わない。
+- Node.js と pnpm のバージョンは mise.toml で管理
+- `astro` コマンドは `pnpm astro ...` の形で実行する（下記公式記述の `astro` も同様）
+
+## Astro公式の記述
+
+### Development
 
 When starting the dev server, use background mode:
 
@@ -8,7 +19,7 @@ astro dev --background
 
 Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
 
-## Documentation
+### Documentation
 
 Full documentation: https://docs.astro.build
 
