@@ -1,0 +1,68 @@
+---
+import { profile } from '../../data/profile';
+import Section from '../Section.astro';
+---
+
+<Section id="hobbies" label="Hobbies" title="趣味・好きなこと">
+	<ul class="grid">
+		{
+			profile.hobbies.map((h) => (
+				<li class="card item reveal">
+					<span class="emoji" aria-hidden="true">
+						{h.emoji}
+					</span>
+					<h3>{h.title}</h3>
+					<p>{h.description}</p>
+				</li>
+			))
+		}
+	</ul>
+</Section>
+
+<style>
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+		gap: 20px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.item {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		padding: 28px;
+		transition:
+			transform 0.25s,
+			box-shadow 0.25s;
+	}
+
+	.item:hover {
+		transform: translateY(-4px);
+		box-shadow: var(--shadow-hover);
+	}
+
+	.emoji {
+		display: grid;
+		place-items: center;
+		width: 52px;
+		height: 52px;
+		margin-bottom: 6px;
+		border-radius: var(--radius-sm);
+		background: var(--accent-soft);
+		font-size: 1.6rem;
+		line-height: 1;
+	}
+
+	h3 {
+		font-size: 1.15rem;
+		font-weight: 700;
+	}
+
+	p {
+		color: var(--muted);
+		font-size: 0.95rem;
+	}
+</style>

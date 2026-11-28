@@ -1,0 +1,80 @@
+---
+import { profile } from '../../data/profile';
+import Section from '../Section.astro';
+---
+
+<Section id="history" label="History" title="これまで">
+	<ol class="timeline">
+		{
+			profile.history.map((item) => (
+				<li class="item reveal">
+					<p class="period">{item.period}</p>
+					<h3>{item.title}</h3>
+					<p class="desc">{item.description}</p>
+				</li>
+			))
+		}
+	</ol>
+</Section>
+
+<style>
+	.timeline {
+		position: relative;
+		max-width: 44em;
+		margin: 0;
+		padding: 0 0 0 32px;
+		list-style: none;
+	}
+
+	.timeline::before {
+		content: '';
+		position: absolute;
+		top: 10px;
+		bottom: 10px;
+		left: 6px;
+		width: 2px;
+		border-radius: 1px;
+		background: linear-gradient(var(--accent), var(--accent-2));
+		opacity: 0.5;
+	}
+
+	.item {
+		position: relative;
+	}
+
+	.item + .item {
+		margin-top: 32px;
+	}
+
+	.item::before {
+		content: '';
+		position: absolute;
+		top: 8px;
+		left: -32px;
+		width: 14px;
+		height: 14px;
+		border-radius: 50%;
+		background: var(--gradient);
+		box-shadow: 0 0 0 4px var(--bg);
+	}
+
+	.period {
+		font-family: var(--font-heading);
+		font-size: 0.85rem;
+		font-weight: 600;
+		color: var(--accent);
+		letter-spacing: 0.06em;
+	}
+
+	h3 {
+		margin-top: 2px;
+		font-size: 1.1rem;
+		font-weight: 700;
+	}
+
+	.desc {
+		margin-top: 4px;
+		color: var(--muted);
+		font-size: 0.95rem;
+	}
+</style>
